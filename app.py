@@ -6,16 +6,31 @@ Connects the frontend HTML templates with the SQLite DatabaseManager and
 the Scikit-learn TaskPredictor.
 """
 
+import os
 from flask import Flask, render_template, request, redirect, url_for, flash, session
 from database import DatabaseManager
 from ml_model import TaskPredictor
 
-app = Flask(__name__)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+app = Flask(
+    __name__,
+    template_folder=os.path.join(BASE_DIR, "templates"),
+    static_folder=os.path.join(BASE_DIR, "static"),
+)
 app.secret_key = "smart_todo_beginner_secret_key"
 
+# On Vercel serverless functions, only /tmp is writable for SQLite
+if os.environ.get("VERCEL"):
+    DB_PATH = "/tmp/todo.db"
+else:
+    DB_PATH = os.path.join(BASE_DIR, "todo.db")
+
+DATASET_PATH = os.path.join(BASE_DIR, "data", "tasks_dataset.csv")
+
 # Initialize SQLite database manager and ML predictor
-db = DatabaseManager("todo.db")
-predictor = TaskPredictor("data/tasks_dataset.csv")
+db = DatabaseManager(DB_PATH)
+predictor = TaskPredictor(DATASET_PATH)
 
 
 @app.route("/")
