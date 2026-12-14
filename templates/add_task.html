@@ -19,7 +19,7 @@
         ({{ prediction_preview.category_confidence }}% confidence)
     </p>
     <p class="note-text">
-        Model Accuracy — Priority: {{ ml_metrics.priority_accuracy }}% | Category: {{ ml_metrics.category_accuracy }}%.
+        Model Accuracy &mdash; Priority: {{ ml_metrics.priority_accuracy }}% | Category: {{ ml_metrics.category_accuracy }}%.
         The dropdowns below have been updated with these suggestions. You may change them or click <strong>Add Task</strong> to save.
     </p>
 </div>
@@ -69,8 +69,10 @@
         </select>
     </div>
 
-    <button type="submit" name="action" value="predict">Predict with AI</button>
-    <button type="submit" name="action" value="save">Add Task</button>
-    <a href="{{ url_for('index') }}" class="btn">Cancel</a>
+    <div class="form-actions">
+        <button type="submit" name="action" value="predict">Predict with AI</button>
+        <button type="submit" name="action" value="save">Add Task</button>
+        <a href="{{ url_for('index') }}" class="btn">Cancel</a>
+    </div>
 </form>
 {% endblock %}

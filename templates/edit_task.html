@@ -66,8 +66,10 @@
         </select>
     </div>
 
-    <button type="submit" name="action" value="predict">Re-run AI Prediction</button>
-    <button type="submit" name="action" value="save">Update Task</button>
-    <a href="{{ url_for('index') }}" class="btn">Cancel</a>
+    <div class="form-actions">
+        <button type="submit" name="action" value="predict">Re-run AI Prediction</button>
+        <button type="submit" name="action" value="save">Update Task</button>
+        <a href="{{ url_for('index') }}" class="btn">Cancel</a>
+    </div>
 </form>
 {% endblock %}

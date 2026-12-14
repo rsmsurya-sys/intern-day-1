@@ -19,7 +19,7 @@
         <strong>Saved Category:</strong> {{ last_ml_result.final_category }}
     </p>
     <p class="note-text">
-        Model Test Accuracy — Priority: {{ ml_metrics.priority_accuracy }}% | Category: {{ ml_metrics.category_accuracy }}%
+        Model Test Accuracy &mdash; Priority: {{ ml_metrics.priority_accuracy }}% | Category: {{ ml_metrics.category_accuracy }}%
     </p>
 </div>
 {% endif %}
@@ -85,7 +85,7 @@
             </td>
             <td>{{ task.due_date if task.due_date else '-' }}</td>
             <td>{{ task.status }}</td>
-            <td>
+            <td class="actions-cell">
                 {% if task.status != 'Completed' %}
                 <form method="POST" action="{{ url_for('complete_task', task_id=task.id) }}" class="inline-form">
                     <button type="submit" class="btn-small">Complete</button>

@@ -104,18 +104,19 @@ button:hover,
 form.standard-form {
     background-color: #ffffff;
     border: 1px solid #cccccc;
-    padding: 16px;
+    padding: 20px;
     margin-bottom: 20px;
+    max-width: 560px;
 }
 
 .form-group {
-    margin-bottom: 12px;
+    margin-bottom: 14px;
 }
 
 .form-group label {
     display: block;
     font-weight: bold;
-    margin-bottom: 4px;
+    margin-bottom: 5px;
 }
 
 .form-group input[type="text"],
@@ -123,8 +124,7 @@ form.standard-form {
 .form-group select,
 .form-group textarea {
     width: 100%;
-    max-width: 520px;
-    padding: 7px;
+    padding: 8px;
     border: 1px solid #aaaaaa;
     border-radius: 3px;
     font-family: Arial, Helvetica, sans-serif;
@@ -134,7 +134,17 @@ form.standard-form {
 }
 
 .form-group textarea {
-    height: 85px;
+    height: 90px;
+    resize: vertical;
+}
+
+.form-actions {
+    margin-top: 16px;
+}
+
+.form-actions button,
+.form-actions .btn {
+    margin-right: 8px;
 }
 
 .filter-form {
@@ -229,4 +239,13 @@ th {
 .completed-text {
     text-decoration: line-through;
     color: #666666;
+}
+
+.actions-cell {
+    white-space: nowrap;
+}
+
+.actions-cell .btn-small,
+.actions-cell button {
+    margin-right: 4px;
 }
