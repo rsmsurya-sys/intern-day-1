@@ -1,0 +1,97 @@
+description,priority,category
+Submit urgent financial report to manager before today deadline,High,Work
+Fix critical production server bug immediately today,High,Work
+Prepare urgent client presentation slides before deadline tomorrow,High,Work
+Complete critical team code review before release today,High,Work
+Send overdue client invoice for office work immediately today,High,Work
+Resolve urgent payroll issue for HR work manager today,High,Work
+Finish critical client sales proposal for work meeting today,High,Work
+Submit urgent office compliance form to work supervisor before deadline,High,Work
+Attend weekly team standup meeting this afternoon,Medium,Work
+Reply to HR email about internship schedule this week,Medium,Work
+Update weekly project status spreadsheet for supervisor,Medium,Work
+Prepare meeting agenda for tomorrow department review,Medium,Work
+Schedule regular feedback session with mentor this week,Medium,Work
+Draft monthly progress summary for office manager,Medium,Work
+Review standard onboarding checklist with new team intern,Medium,Work
+Coordinate weekly client call notes for work team,Medium,Work
+Organize work desk and archive old emails later,Low,Work
+Read optional company newsletter updates when free,Low,Work
+Clean up old unused folders in shared work drive,Low,Work
+Update LinkedIn work summary casually this weekend,Low,Work
+Browse optional office training slides later this month,Low,Work
+Sort old meeting handouts in office drawer later,Low,Work
+Check office holiday calendar casually next week,Low,Work
+Rename archived work documents when free later,Low,Work
+Study urgently for final machine learning exam tomorrow,High,Study
+Study math assignment homework due tonight before class deadline,High,Study
+Revise operating systems study chapters for tomorrow midterm exam,High,Study
+Submit urgent database class lab report before tonight exam deadline,High,Study
+Solve practice quiz for tomorrow algorithms study exam,High,Study
+Finish overdue physics study homework before class today,High,Study
+Prepare urgently for computer networks study exam tomorrow,High,Study
+Review critical chemistry study notes before morning exam,High,Study
+Read study textbook chapter five on supervised learning this week,Medium,Study
+Practice Python study exercises for class homework this week,Medium,Study
+Watch recorded class lecture on linear regression this evening,Medium,Study
+Make study summary notes for computer networks class this week,Medium,Study
+Draft weekly study timetable for upcoming class exams,Medium,Study
+Solve medium difficulty SQL study exercises for class afternoon,Medium,Study
+Review class lecture slides on software engineering this week,Medium,Study
+Prepare study flashcards for biology class exam quiz,Medium,Study
+Review optional extra reading on data structures later,Low,Study
+Organize study folder and rename lecture PDFs when free,Low,Study
+Highlight glossary terms in Python handbook later,Low,Study
+Watch optional introductory video on AI history later,Low,Study
+Bookmark free online Python tutorials for future reading,Low,Study
+Clean up old semester notebooks casually this weekend,Low,Study
+Browse optional math puzzle blog when free,Low,Study
+Download reference syllabus PDF for later reading,Low,Study
+Book emergency dentist health appointment immediately for severe toothache,High,Personal
+Pay overdue home electricity bill immediately before disconnection today,High,Personal
+Renew expiring personal passport urgently before next week family trip,High,Personal
+Buy urgent health medicine for family member at home right now,High,Personal
+Pay overdue home internet bill before late fee today,High,Personal
+Fix leaking home kitchen water pipe immediately today,High,Personal
+Submit urgent personal car insurance renewal before midnight deadline,High,Personal
+Pick up urgent health prescription from pharmacy for family today,High,Personal
+Buy weekly groceries milk bread and vegetables for home dinner,Medium,Personal
+Go to gym for regular evening health workout session,Medium,Personal
+Call family parents at home this evening for regular check in,Medium,Personal
+Do weekly home laundry and fold clean clothes,Medium,Personal
+Pick up personal dry cleaning from local shop this afternoon,Medium,Personal
+Cook healthy home meal prep for tomorrow lunch,Medium,Personal
+Schedule regular health dental checkup for next week,Medium,Personal
+Refill home kitchen pantry groceries during weekly shopping,Medium,Personal
+Water indoor home plants on the balcony when free,Low,Personal
+Browse movie recommendations casually for Friday night at home,Low,Personal
+Clean personal wardrobe at home and donate old clothes this weekend,Low,Personal
+Plan casual weekend coffee hangout with personal friends,Low,Personal
+Sort personal family photo albums at home by year later,Low,Personal
+Listen to favorite personal music playlist at home while relaxing later,Low,Personal
+Rearrange personal bookshelf at home casually this weekend,Low,Personal
+Try a new home dessert recipe casually next Sunday,Low,Personal
+Deploy final year AI project before demo deadline today,High,Project
+Fix crashing database connection in Flask project immediately,High,Project
+Complete capstone project documentation for urgent review today,High,Project
+Test ML model accuracy urgently before internship presentation,High,Project
+Submit final Python mini project before midnight deadline,High,Project
+Prepare urgent pitch deck for hackathon judges tomorrow,High,Project
+Resolve critical bug in project login route today,High,Project
+Push urgent final commit for project demo tonight,High,Project
+Design SQLite database schema for student project this week,Medium,Project
+Build HTML form for todo project frontend today,Medium,Project
+Write unit tests for Flask backend routes this week,Medium,Project
+Refactor Python helper functions in project repository,Medium,Project
+Integrate scikit-learn classifier into todo web app,Medium,Project
+Create categories management page for project app,Medium,Project
+Test CRUD operations in project web application,Medium,Project
+Add input validation to project submission form,Medium,Project
+Update README file with project setup steps later,Low,Project
+Add helpful comments to CSS stylesheet when free,Low,Project
+Choose light blue color palette for project UI,Low,Project
+Brainstorm optional extra features for future project version,Low,Project
+Clean up unused temporary test files in project later,Low,Project
+Format code indentation in project files when free,Low,Project
+Review optional UI layout ideas for next project update,Low,Project
+Write optional changelog notes for project repository,Low,Project

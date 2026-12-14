@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Add New Task</h2>
+<p class="note-text">
+    Enter your task details below. Leave Priority or Category on <strong>Auto (Use ML Prediction)</strong>
+    or click <strong>Predict with AI</strong> to preview the Machine Learning suggestions before saving.
+</p>
+
+{% if prediction_preview %}
+<div class="prediction-box">
+    <h3>ML Prediction Results</h3>
+    <p>
+        <strong>Predicted Priority:</strong> {{ prediction_preview.predicted_priority }}
+        ({{ prediction_preview.priority_confidence }}% confidence)
+    </p>
+    <p>
+        <strong>Predicted Category:</strong> {{ prediction_preview.predicted_category }}
+        ({{ prediction_preview.category_confidence }}% confidence)
+    </p>
+    <p class="note-text">
+        Model Accuracy — Priority: {{ ml_metrics.priority_accuracy }}% | Category: {{ ml_metrics.category_accuracy }}%.
+        The dropdowns below have been updated with these suggestions. You may change them or click <strong>Add Task</strong> to save.
+    </p>
+</div>
+{% endif %}
+
+<form method="POST" action="{{ url_for('add_task') }}" class="standard-form">
+    <div class="form-group">
+        <label for="title">Task Title *</label>
+        <input type="text" id="title" name="title" value="{{ form_data.title }}"
+               placeholder="e.g., Study for Machine Learning Exam" required>
+    </div>
+
+    <div class="form-group">
+        <label for="description">Task Description *</label>
+        <textarea id="description" name="description"
+                  placeholder="e.g., Revise chapter 4 and solve practice questions before tomorrow exam" required>{{ form_data.description }}</textarea>
+    </div>
+
+    <div class="form-group">
+        <label for="due_date">Due Date (Optional)</label>
+        <input type="date" id="due_date" name="due_date" value="{{ form_data.due_date }}">
+    </div>
+
+    <div class="form-group">
+        <label for="priority">Priority</label>
+        <select id="priority" name="priority">
+            <option value="Auto" {% if form_data.priority == 'Auto' %}selected{% endif %}>
+                Auto (Use ML Prediction)
+            </option>
+            <option value="High" {% if form_data.priority == 'High' %}selected{% endif %}>High</option>
+            <option value="Medium" {% if form_data.priority == 'Medium' %}selected{% endif %}>Medium</option>
+            <option value="Low" {% if form_data.priority == 'Low' %}selected{% endif %}>Low</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="category">Category</label>
+        <select id="category" name="category">
+            <option value="Auto" {% if form_data.category == 'Auto' %}selected{% endif %}>
+                Auto (Use ML Prediction)
+            </option>
+            {% for cat in categories %}
+                <option value="{{ cat.name }}" {% if form_data.category == cat.name %}selected{% endif %}>
+                    {{ cat.name }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <button type="submit" name="action" value="predict">Predict with AI</button>
+    <button type="submit" name="action" value="save">Add Task</button>
+    <a href="{{ url_for('index') }}" class="btn">Cancel</a>
+</form>
+{% endblock %}

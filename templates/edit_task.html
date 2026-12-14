@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Update Task #{{ task.id }}</h2>
+
+<div class="summary-bar">
+    <strong>Original ML Predictions:</strong>
+    Priority = {{ task.ml_predicted_priority }} |
+    Category = {{ task.ml_predicted_category }}
+</div>
+
+{% if prediction_preview %}
+<div class="prediction-box">
+    <h3>Updated ML Prediction Results</h3>
+    <p>
+        <strong>Predicted Priority:</strong> {{ prediction_preview.predicted_priority }}
+        ({{ prediction_preview.priority_confidence }}% confidence)
+        &nbsp;|&nbsp;
+        <strong>Predicted Category:</strong> {{ prediction_preview.predicted_category }}
+        ({{ prediction_preview.category_confidence }}% confidence)
+    </p>
+</div>
+{% endif %}
+
+<form method="POST" action="{{ url_for('edit_task', task_id=task.id) }}" class="standard-form">
+    <div class="form-group">
+        <label for="title">Task Title *</label>
+        <input type="text" id="title" name="title" value="{{ task.title }}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="description">Task Description *</label>
+        <textarea id="description" name="description" required>{{ task.description }}</textarea>
+    </div>
+
+    <div class="form-group">
+        <label for="due_date">Due Date (Optional)</label>
+        <input type="date" id="due_date" name="due_date" value="{{ task.due_date }}">
+    </div>
+
+    <div class="form-group">
+        <label for="priority">Priority</label>
+        <select id="priority" name="priority">
+            <option value="High" {% if task.priority == 'High' %}selected{% endif %}>High</option>
+            <option value="Medium" {% if task.priority == 'Medium' %}selected{% endif %}>Medium</option>
+            <option value="Low" {% if task.priority == 'Low' %}selected{% endif %}>Low</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="category">Category</label>
+        <select id="category" name="category">
+            {% for cat in categories %}
+                <option value="{{ cat.name }}" {% if task.category_name == cat.name %}selected{% endif %}>
+                    {{ cat.name }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="status">Status</label>
+        <select id="status" name="status">
+            <option value="Pending" {% if task.status == 'Pending' %}selected{% endif %}>Pending</option>
+            <option value="Completed" {% if task.status == 'Completed' %}selected{% endif %}>Completed</option>
+        </select>
+    </div>
+
+    <button type="submit" name="action" value="predict">Re-run AI Prediction</button>
+    <button type="submit" name="action" value="save">Update Task</button>
+    <a href="{{ url_for('index') }}" class="btn">Cancel</a>
+</form>
+{% endblock %}

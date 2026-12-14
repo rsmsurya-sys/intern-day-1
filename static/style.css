@@ -1,0 +1,232 @@
+/*
+ * style.css
+ * Simple, beginner-friendly stylesheet for the Smart Todo Management System.
+ * Requirements followed:
+ * - White background
+ * - Light blue buttons
+ * - Basic HTML & CSS (normal tables and forms)
+ * - No animations, no complex dashboard, no external UI libraries
+ */
+
+body {
+    background-color: #ffffff;
+    color: #222222;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 960px;
+    margin: 20px auto;
+    padding: 0 16px 32px 16px;
+}
+
+/* Header & Simple Navigation */
+header {
+    background-color: #f4f9ff;
+    border-bottom: 2px solid #add8e6;
+    padding: 14px 16px;
+}
+
+.header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+header h1 {
+    margin: 0 0 10px 0;
+    font-size: 22px;
+    color: #1a3b5d;
+}
+
+nav a {
+    display: inline-block;
+    text-decoration: none;
+    background-color: #add8e6;
+    color: #0b2e4d;
+    padding: 6px 12px;
+    margin-right: 6px;
+    margin-bottom: 4px;
+    border: 1px solid #8ec5dc;
+    border-radius: 3px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    background-color: #96cce0;
+}
+
+/* Headings */
+h2 {
+    color: #1a3b5d;
+    border-bottom: 1px solid #d9e8f5;
+    padding-bottom: 6px;
+    margin-top: 20px;
+    font-size: 19px;
+}
+
+h3 {
+    color: #1a3b5d;
+    font-size: 16px;
+    margin-top: 18px;
+}
+
+/* Light Blue Buttons */
+button,
+.btn {
+    display: inline-block;
+    background-color: #add8e6;
+    color: #0b2e4d;
+    border: 1px solid #7fbcd6;
+    padding: 7px 14px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 3px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+button:hover,
+.btn:hover {
+    background-color: #93cae0;
+}
+
+.btn-small {
+    padding: 4px 8px;
+    font-size: 13px;
+}
+
+/* Normal Forms */
+form.standard-form {
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 12px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.form-group input[type="text"],
+.form-group input[type="date"],
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    max-width: 520px;
+    padding: 7px;
+    border: 1px solid #aaaaaa;
+    border-radius: 3px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    box-sizing: border-box;
+    background-color: #ffffff;
+}
+
+.form-group textarea {
+    height: 85px;
+}
+
+.filter-form {
+    margin-bottom: 14px;
+    padding: 10px;
+    border: 1px solid #dddddd;
+    background-color: #fafafa;
+}
+
+.filter-form label {
+    font-weight: bold;
+    margin-right: 6px;
+}
+
+.filter-form select {
+    padding: 5px;
+    margin-right: 12px;
+    border: 1px solid #aaaaaa;
+}
+
+.inline-form {
+    display: inline;
+}
+
+/* Normal Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    background-color: #ffffff;
+}
+
+th,
+td {
+    border: 1px solid #cccccc;
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+    font-size: 14px;
+}
+
+th {
+    background-color: #e6f2fa;
+    color: #1a3b5d;
+}
+
+/* Info, Prediction, and Flash Message Boxes */
+.message {
+    padding: 10px 12px;
+    margin: 12px 0;
+    border: 1px solid #add8e6;
+    background-color: #f0f8ff;
+}
+
+.message-error {
+    border-color: #e09999;
+    background-color: #fff2f2;
+    color: #801b1b;
+}
+
+.message-success {
+    border-color: #99cca0;
+    background-color: #f2fbf3;
+    color: #1d5c27;
+}
+
+.prediction-box {
+    border: 2px solid #add8e6;
+    background-color: #f4faff;
+    padding: 12px 16px;
+    margin: 14px 0;
+}
+
+.prediction-box h3 {
+    margin-top: 0;
+}
+
+.summary-bar {
+    margin: 10px 0;
+    padding: 8px 12px;
+    border: 1px solid #d9e8f5;
+    background-color: #fafdff;
+    font-size: 14px;
+}
+
+.note-text {
+    font-size: 12px;
+    color: #555555;
+}
+
+.completed-text {
+    text-decoration: line-through;
+    color: #666666;
+}

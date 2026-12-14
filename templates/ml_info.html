@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Machine Learning Model Information &amp; Accuracy</h2>
+
+<div class="prediction-box">
+    <h3>Model Summary</h3>
+    <p><strong>Algorithm Used:</strong> {{ metrics.algorithm }}</p>
+    <p><strong>Total Dataset Rows:</strong> {{ metrics.total_samples }}</p>
+    <p><strong>Training Samples (80%):</strong> {{ metrics.train_samples }}</p>
+    <p><strong>Testing Samples (20%):</strong> {{ metrics.test_samples }}</p>
+    <p><strong>Priority Prediction Accuracy:</strong> {{ metrics.priority_accuracy }}%</p>
+    <p><strong>Category Prediction Accuracy:</strong> {{ metrics.category_accuracy }}%</p>
+    <form method="POST" action="{{ url_for('retrain_model') }}">
+        <button type="submit">Retrain Models</button>
+    </form>
+</div>
+
+<h3>How Model Accuracy Works</h3>
+<p>{{ metrics.explanation }}</p>
+<ul>
+    <li><strong>Pandas:</strong> Loads <code>data/tasks_dataset.csv</code> and cleans missing entries.</li>
+    <li><strong>Train-Test Split:</strong> Holds back 20% of the data so we test the model on tasks it has never seen during training.</li>
+    <li><strong>TF-IDF Vectorizer:</strong> Converts task words (like <em>"exam"</em>, <em>"urgent"</em>, <em>"groceries"</em>, <em>"Flask"</em>) into numeric weights.</li>
+    <li><strong>Multinomial Naive Bayes:</strong> Calculates which Priority (Low, Medium, High) and Category (Study, Work, Personal, Project) is most likely from those words.</li>
+    <li><strong>Accuracy Score:</strong> Calculated as <code>(Correct Test Predictions / Total Test Tasks) * 100</code>.</li>
+</ul>
+
+<h3>Sample Training Dataset Preview (First 8 Rows)</h3>
+{% if dataset_preview %}
+<table>
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Task Description</th>
+            <th>Priority Label</th>
+            <th>Category Label</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in dataset_preview %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ row.description }}</td>
+            <td>{{ row.priority }}</td>
+            <td>{{ row.category }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No dataset preview available.</p>
+{% endif %}
+{% endblock %}

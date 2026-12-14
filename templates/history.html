@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Task History</h2>
+
+<h3>Completed Tasks</h3>
+{% if completed_tasks %}
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Priority</th>
+            <th>Category</th>
+            <th>ML Predictions</th>
+            <th>Completed At</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for task in completed_tasks %}
+        <tr>
+            <td>{{ task.id }}</td>
+            <td>{{ task.title }}</td>
+            <td>{{ task.priority }}</td>
+            <td>{{ task.category_name }}</td>
+            <td class="note-text">
+                Priority: {{ task.ml_predicted_priority }} | Category: {{ task.ml_predicted_category }}
+            </td>
+            <td>{{ task.completed_at if task.completed_at else task.updated_at }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No completed tasks yet.</p>
+{% endif %}
+
+<h3>Activity Log (All Task Events)</h3>
+{% if history_logs %}
+<table>
+    <thead>
+        <tr>
+            <th>Log ID</th>
+            <th>Task ID</th>
+            <th>Task Title</th>
+            <th>Action</th>
+            <th>Details</th>
+            <th>Timestamp</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for log in history_logs %}
+        <tr>
+            <td>{{ log.id }}</td>
+            <td>{{ log.task_id if log.task_id else '-' }}</td>
+            <td>{{ log.task_title }}</td>
+            <td><strong>{{ log.action }}</strong></td>
+            <td>{{ log.details }}</td>
+            <td>{{ log.timestamp }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No task activity recorded yet.</p>
+{% endif %}
+{% endblock %}
